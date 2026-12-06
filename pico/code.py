@@ -116,8 +116,8 @@ KEY_SHORTCUTS = {
 # --- SCRIPTS GITHUB ---
 GITHUB_SCRIPTS = {
     "bsod": "bsod",
-    "rotate": "screen1",
-    "unrotate": "screen2",
+    "rotate": "screen180",
+    "unrotate": "screen360",
     "wifi": "wifi",
     "swapclick": "swapclick",
     "unswapclick": "unswapclick",
