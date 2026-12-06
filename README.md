@@ -22,7 +22,7 @@ interface.html - Interface web (version lisible)
 ## Scripts
 
 Les scripts PowerShell executes par le Pico sont dans un repo separe :
-[IziPop/script](https://github.com/IziPop/script)
+[IziPop/scripts](https://github.com/IziPop/scripts)
 
 ## Dependances
 

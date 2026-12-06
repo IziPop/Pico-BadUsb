@@ -24,7 +24,7 @@ layout = KeyboardLayout(kbd)
 mouse = Mouse(usb_hid.devices)
 cc = ConsumerControl(usb_hid.devices)
 
-GITHUB = "https://raw.github.com/IziPop/script/main/"
+GITHUB = "https://raw.github.com/IziPop/scripts/main/"
 
 
 def press(*keys):
