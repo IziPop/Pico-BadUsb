@@ -8,9 +8,9 @@ BadUSB sur Raspberry Pi Pico W avec interface web de controle via WiFi AP.
 firmware/   - CircuitPython UF2 (mode HID)
 pico/       - Fichiers a copier sur le CIRCUITPY
   code.py   - Code principal
-  boot.py   - Configuration USB HID au boot
+  boot.py   - Configuration USB HID au boot (connecter GP7 au GND pour activer le mode USB storage)
   lib/      - Librairies (adafruit_hid, adafruit_httpserver, layout AZERTY belge)
-prototype.html - Interface web (version lisible)
+interface.html - Interface web (version lisible)
 ```
 
 ## Installation
