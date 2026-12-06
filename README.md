@@ -17,7 +17,7 @@ interface.html - Interface web (version lisible)
 
 1. **Flasher le Pico** : maintenir BOOTSEL, brancher en USB, copier le `.uf2` depuis `firmware/`
 2. **Copier les fichiers** : copier tout le contenu de `pico/` sur le lecteur `CIRCUITPY`
-3. **Se connecter** : rejoindre le WiFi `Sender` puis ouvrir l'IP affichee dans la console
+3. **Se connecter** : rejoindre le WiFi `Sender` puis ouvrir `http://192.168.4.1:5000`
 
 ## Scripts
 
