@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Terminal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #0a0a0f;
+            color: #e0e0e0;
+            font-family: -apple-system, system-ui, sans-serif;
+            padding: 16px;
+            padding-bottom: 100px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 20px 0 16px;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+        .header h1 span { color: #00e676; }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #888;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            background: #00e676;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Input section */
+        .input-section {
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        .input-row {
+            display: flex;
+            gap: 8px;
+        }
+        .input-row input[type="text"] {
+            flex: 1;
+            background: #0a0a0f;
+            border: 1px solid #2a2a3a;
+            border-radius: 8px;
+            padding: 12px 14px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-row input[type="text"]:focus {
+            border-color: #00e676;
+        }
+        .input-row button {
+            background: #00e676;
+            color: #0a0a0f;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        .input-row button:active { background: #00c853; }
+        .input-options {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 10px;
+            padding-left: 2px;
+        }
+        .input-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #888;
+            cursor: pointer;
+        }
+        .input-options input[type="checkbox"] {
+            accent-color: #00e676;
+            width: 16px; height: 16px;
+        }
+        .keys-hint {
+            font-size: 11px;
+            color: #555;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+        .keys-hint code {
+            background: #1a1a2a;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #888;
+            font-size: 11px;
+        }
+
+        /* Tab navigation */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin: 20px 0 12px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab {
+            flex-shrink: 0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab.active {
+            color: #00e676;
+            background: rgba(0, 230, 118, 0.08);
+            border-color: rgba(0, 230, 118, 0.2);
+        }
+
+        /* Panels */
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        /* Button grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 10px;
+            padding: 14px 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            color: #e0e0e0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn:active {
+            background: #1a1a2e;
+            border-color: #00e676;
+            transform: scale(0.97);
+        }
+        .btn .icon { font-size: 22px; }
+        .btn .label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #aaa;
+            text-align: center;
+        }
+        .btn.danger { border-color: #331a1a; }
+        .btn.danger:active { border-color: #ff5252; }
+        .btn.danger .label { color: #ff5252; }
+        .btn.accent { border-color: #1a1a33; }
+        .btn.accent:active { border-color: #7c4dff; }
+        .btn.accent .label { color: #b388ff; }
+        .btn.full { grid-column: 1 / -1; }
+
+        /* Wallpaper / Jiggle special sections */
+        .card {
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 8px;
+        }
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #888;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .card select {
+            width: 100%;
+            background: #0a0a0f;
+            border: 1px solid #2a2a3a;
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 10px;
+            -webkit-appearance: none;
+        }
+        .card .btn-action {
+            width: 100%;
+            background: rgba(0, 230, 118, 0.1);
+            border: 1px solid rgba(0, 230, 118, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            color: #00e676;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .card .btn-action:active {
+            background: rgba(0, 230, 118, 0.2);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1e1e2e;
+            border: 1px solid #2a2a3a;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 14px;
+            color: #00e676;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 100;
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1><span>&#9608;</span> TERMINAL</h1>
+        <div class="status">
+            <div class="status-dot"></div>
+            <span><span id="clients">0</span> connecte(s)</span>
+        </div>
+    </div>
+
+    <!-- Input -->
+    <div class="input-section">
+        <form id="typeForm" action="/type" onsubmit="return sendType(event)">
+            <div class="input-row">
+                <input type="text" name="message" id="msgInput" placeholder="Taper ici..." autocomplete="off" autofocus>
+                <button type="submit">SEND</button>
+            </div>
+            <div class="input-options">
+                <label><input type="checkbox" name="enter" id="enterCheck" value="1"> + Entree</label>
+            </div>
+        </form>
+        <div class="keys-hint">
+            Speciales : <code>[WIN]</code> <code>[ENTER]</code> <code>[ESC]</code> <code>[TAB]</code> <code>[BACKSPACE]</code> <code>[UP]</code> <code>[DOWN]</code><br>
+            Combos : <code>[WIN+R]</code> <code>[CTRL+C]</code> <code>[ALT+F4]</code> <code>[CTRL+SHIFT+ESC]</code>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active" data-tab="controls">Controles</div>
+        <div class="tab" data-tab="scripts">Scripts</div>
+        <div class="tab" data-tab="stealth">Automation</div>
+        <div class="tab" data-tab="danger">Danger</div>
+    </div>
+
+    <!-- Panel: Controls -->
+    <div class="panel active" id="tab-controls">
+        <div class="grid three">
+            <a class="btn" href="/shortcut?action=winr">
+                <span class="icon">&#9000;</span>
+                <span class="label">Win+R</span>
+            </a>
+            <a class="btn" href="/shortcut?action=taskmanager">
+                <span class="icon">&#9881;</span>
+                <span class="label">Task Manager</span>
+            </a>
+            <a class="btn" href="/shortcut?action=lock">
+                <span class="icon">&#128274;</span>
+                <span class="label">Lock</span>
+            </a>
+            <a class="btn" href="/shortcut?action=explorer">
+                <span class="icon">&#128193;</span>
+                <span class="label">Explorer</span>
+            </a>
+            <a class="btn" href="/shortcut?action=desktop">
+                <span class="icon">&#128421;</span>
+                <span class="label">Bureau</span>
+            </a>
+            <a class="btn" href="/shortcut?action=altf4">
+                <span class="icon">&#10060;</span>
+                <span class="label">Fermer</span>
+            </a>
+            <a class="btn" href="/shortcut?action=taskvue">
+                <span class="icon">&#128065;</span>
+                <span class="label">Task View</span>
+            </a>
+            <a class="btn" href="/shortcut?action=caps">
+                <span class="icon">&#128288;</span>
+                <span class="label">Caps Lock</span>
+            </a>
+            <a class="btn accent" href="/shortcut?action=disco">
+                <span class="icon">&#127752;</span>
+                <span class="label">Disco Brightness</span>
+            </a>
+        </div>
+
+        <div style="height: 12px;"></div>
+        <div class="grid">
+            <a class="btn" href="/shortcut?action=snapleft">
+                <span class="icon">&#9664;</span>
+                <span class="label">Snap gauche</span>
+            </a>
+            <a class="btn" href="/shortcut?action=snapright">
+                <span class="icon">&#9654;</span>
+                <span class="label">Snap droite</span>
+            </a>
+        </div>
+
+        <div style="height: 12px;"></div>
+        <div class="grid three">
+            <a class="btn" href="/shortcut?action=mouse">
+                <span class="icon">&#128433;</span>
+                <span class="label">Move</span>
+            </a>
+            <a class="btn" href="/shortcut?action=left_click">
+                <span class="icon">&#128072;</span>
+                <span class="label">Clic G</span>
+            </a>
+            <a class="btn" href="/shortcut?action=right_click">
+                <span class="icon">&#128073;</span>
+                <span class="label">Clic D</span>
+            </a>
+        </div>
+
+        <div style="height: 12px;"></div>
+        <div class="grid">
+            <a class="btn accent" href="/shortcut?action=vol_max">
+                <span class="icon">&#128266;</span>
+                <span class="label">Volume MAX</span>
+            </a>
+            <a class="btn accent" href="/shortcut?action=vol_zero">
+                <span class="icon">&#128263;</span>
+                <span class="label">Volume OFF</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Panel: Scripts -->
+    <div class="panel" id="tab-scripts">
+        <div class="grid">
+            <a class="btn" href="/shortcut?action=bsod">
+                <span class="icon">&#128165;</span>
+                <span class="label">Blue Screen</span>
+            </a>
+            <a class="btn" href="/shortcut?action=fakedesktop">
+                <span class="icon">&#127912;</span>
+                <span class="label">Fake Desktop</span>
+            </a>
+            <a class="btn" href="/shortcut?action=rotate">
+                <span class="icon">&#128260;</span>
+                <span class="label">Rotate 180</span>
+            </a>
+            <a class="btn" href="/shortcut?action=unrotate">
+                <span class="icon">&#8617;</span>
+                <span class="label">Unrotate</span>
+            </a>
+            <a class="btn" href="/shortcut?action=swapclick">
+                <span class="icon">&#128284;</span>
+                <span class="label">Swap Click</span>
+            </a>
+            <a class="btn" href="/shortcut?action=unswapclick">
+                <span class="icon">&#128285;</span>
+                <span class="label">Unswap Click</span>
+            </a>
+            <a class="btn" href="/shortcut?action=hidecursor">
+                <span class="icon">&#128065;</span>
+                <span class="label">Hide Cursor</span>
+            </a>
+            <a class="btn" href="/shortcut?action=showcursor">
+                <span class="icon">&#128433;</span>
+                <span class="label">Show Cursor</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Fond d'ecran</div>
+            <select id="wallpaperSelect">
+                <option value="">-- Choisir --</option>
+                <option value="base">Reset (Windows)</option>
+                <option value="basetroll">Reset ?</option>
+                <option value="louis">Louis</option>
+                <option value="csm">Chainsaw Man</option>
+            </select>
+            <button class="btn-action" onclick="setWallpaper()">Appliquer</button>
+        </div>
+    </div>
+
+    <!-- Panel: Stealth -->
+    <div class="panel" id="tab-stealth">
+        <div class="card">
+            <div class="card-title">Mouse Jiggle</div>
+            <select id="jiggleSelect">
+                <option value="0">Desactive</option>
+                <option value="60">1 Minute</option>
+                <option value="300">5 Minutes</option>
+                <option value="900">15 Minutes</option>
+                <option value="3600">1 Heure</option>
+                <option value="7200">2 Heures</option>
+                <option value="14400">4 Heures</option>
+            </select>
+            <button class="btn-action" onclick="setJiggle()">Lancer</button>
+        </div>
+
+    </div>
+
+    <!-- Panel: Danger -->
+    <div class="panel" id="tab-danger">
+        <div class="grid">
+            <a class="btn danger" href="/shortcut?action=admin">
+                <span class="icon">&#9876;</span>
+                <span class="label">Admin CMD</span>
+            </a>
+            <a class="btn danger" href="/shortcut?action=wifi">
+                <span class="icon">&#128272;</span>
+                <span class="label">WiFi Passwords</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+    // Tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+        });
+    });
+
+    // Toast
+    function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(function() { t.classList.remove('show'); }, 1500);
+    }
+
+    // Intercept shortcut clicks
+    document.querySelectorAll('a.btn[href^="/shortcut"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            fetch(this.href).then(() => showToast('OK'));
+        });
+    });
+
+    // Type form
+    function sendType(e) {
+        e.preventDefault();
+        var msg = document.getElementById('msgInput').value;
+        if (!msg) return false;
+        var enter = document.getElementById('enterCheck').checked ? '1' : '0';
+        fetch('/type?message=' + encodeURIComponent(msg) + '&enter=' + enter)
+            .then(() => {
+                showToast('Envoye');
+                document.getElementById('msgInput').value = '';
+            });
+        return false;
+    }
+
+    // Wallpaper
+    function setWallpaper() {
+        var img = document.getElementById('wallpaperSelect').value;
+        if (!img) { showToast('Choisis une image'); return; }
+        fetch('/shortcut?action=wallpaper&file=' + img).then(() => showToast('OK'));
+    }
+
+    // Jiggle
+    function setJiggle() {
+        var d = document.getElementById('jiggleSelect').value;
+        fetch('/jiggle?duration=' + d).then(() => showToast(d == '0' ? 'Jiggle OFF' : 'Jiggle ON'));
+    }
+
+    // Clients poll
+    setInterval(function() {
+        fetch('/clients').then(r => r.text()).then(n => {
+            document.getElementById('clients').innerText = n;
+        }).catch(() => {});
+    }, 3000);
+    </script>
+
+</body>
+</html>
