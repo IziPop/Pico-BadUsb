@@ -1,6 +1,6 @@
 # Pico BadUSB
 
-BadUSB sur Raspberry Pi Pico W avec interface web de controle via WiFi AP.
+BadUSB sur Raspberry Pi Pico W avec interface web de controle via WiFi.
 
 ## Structure
 
