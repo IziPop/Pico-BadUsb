@@ -290,7 +290,7 @@ Combos: <code>[WIN+R]</code> <code>[CTRL+C]</code> <code>[ALT+F4]</code> <code>[
 <option value="hidecursor">Hide Cursor</option><option value="showcursor">Show Cursor</option>
 <option value="swapclick">Swap Click</option><option value="unswapclick">Unswap Click</option>
 <option value="screen180">Rotate 180</option><option value="screen360">Unrotate</option>
-<option value="fakedesktop">Fake Desktop</option><option value="bsod">Blue Screen</option></select>
+<option value="fakedesktop">Fake Desktop</option><option value="bsod">Blue Screen</option><option value="screenshot">Screenshot</option></select>
 <button class="ba" onclick="sHK(1)">Setup</button></div>
 <div class="sp"></div>
 <div class="cd"><div class="ct">Autre Hotkey</div>
@@ -303,7 +303,7 @@ Combos: <code>[WIN+R]</code> <code>[CTRL+C]</code> <code>[ALT+F4]</code> <code>[
 <option value="hidecursor">Hide Cursor</option><option value="showcursor">Show Cursor</option>
 <option value="swapclick">Swap Click</option><option value="unswapclick">Unswap Click</option>
 <option value="screen180">Rotate 180</option><option value="screen360">Unrotate</option>
-<option value="fakedesktop">Fake Desktop</option><option value="bsod">Blue Screen</option></select></div>
+<option value="fakedesktop">Fake Desktop</option><option value="bsod">Blue Screen</option><option value="screenshot">Screenshot</option></select></div>
 <button class="ba" onclick="sHK(0)">Setup</button></div>
 <div class="sp"></div>
 <div class="cd"><div class="ct">Hotkeys actives</div>
