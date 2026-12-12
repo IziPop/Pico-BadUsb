@@ -41,7 +41,7 @@ def press_delay(*keys, delay=0.05):
 def run_github(script_name):
     press(Keycode.WINDOWS, Keycode.R)
     time.sleep(1)
-    layout.write('powershell -w 1 -ep bypass -c "try{iex(irm ' + GITHUB + script_name + '.ps1)}catch{sleep 1;iex(irm ' + GITHUB + script_name + '.ps1)}"')
+    layout.write('powershell -w 1 -ep bypass -c "iex(irm ' + GITHUB + script_name + '.ps1)"')
     time.sleep(0.3)
     press(Keycode.ENTER)
 
@@ -452,7 +452,7 @@ def hotkey(request: Request):
 
     press(Keycode.WINDOWS, Keycode.R)
     time.sleep(1)
-    cmd = 'powershell -w 1 -ep bypass -c "try{$vk=' + vk + ";$url='" + GITHUB + script + ".ps1';iex(irm " + GITHUB + "hotkey.ps1)}catch{sleep 1;$vk=" + vk + ";$url='" + GITHUB + script + ".ps1';iex(irm " + GITHUB + 'hotkey.ps1)}"'
+    cmd = 'powershell -w 1 -ep bypass -c "$vk=' + vk + ";$url='" + GITHUB + script + ".ps1';iex(irm " + GITHUB + 'hotkey.ps1)"'
     layout.write(cmd)
     time.sleep(0.3)
     press(Keycode.ENTER)
