@@ -134,6 +134,7 @@ GITHUB_SCRIPTS = {
     "hidecursor": "hidecursor",
     "showcursor": "showcursor",
     "fakedesktop": "fakedesktop",
+    "screenshot": "screenshot",
 }
 
 # --- MOUSE JIGGLE ---
@@ -276,6 +277,7 @@ Combos: <code>[WIN+R]</code> <code>[CTRL+C]</code> <code>[ALT+F4]</code> <code>[
 <div class="g">
 <a class="b d" href="/shortcut?action=admin"><span class="i">&#9876;</span><span class="l">Admin CMD</span></a>
 <a class="b d" href="/shortcut?action=wifi"><span class="i">&#128272;</span><span class="l">WiFi Passwords</span></a>
+<a class="b d" href="/shortcut?action=screenshot"><span class="i">&#128247;</span><span class="l">Screenshot</span></a>
 </div></div>
 <div class="pn" id="th">
 <div class="g t">
