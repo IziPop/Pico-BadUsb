@@ -111,6 +111,15 @@ KEY_SHORTCUTS = {
     "snapleft":    (Keycode.WINDOWS, Keycode.LEFT_ARROW),
     "snapright":   (Keycode.WINDOWS, Keycode.RIGHT_ARROW),
     "caps":        (Keycode.CAPS_LOCK,),
+    "newdesktop":  (Keycode.CONTROL, Keycode.WINDOWS, Keycode.D),
+    "desk1":       (Keycode.CONTROL, Keycode.WINDOWS, Keycode.LEFT_ARROW),
+    "desk2":       (Keycode.CONTROL, Keycode.WINDOWS, Keycode.RIGHT_ARROW),
+    "ctrlalth":    (Keycode.CONTROL, Keycode.ALT, Keycode.H),
+    "ctrlaltj":    (Keycode.CONTROL, Keycode.ALT, Keycode.J),
+    "ctrlaltk":    (Keycode.CONTROL, Keycode.ALT, Keycode.K),
+    "ctrlaltl":    (Keycode.CONTROL, Keycode.ALT, Keycode.L),
+    "ctrlaltm":    (Keycode.CONTROL, Keycode.ALT, Keycode.M),
+    "ctrlaltn":    (Keycode.CONTROL, Keycode.ALT, Keycode.N),
 }
 
 # --- SCRIPTS GITHUB ---
@@ -195,6 +204,7 @@ body{background:#0a0a0f;color:#e0e0e0;font-family:-apple-system,system-ui,sans-s
 .cd select{width:100%;background:#0a0a0f;border:1px solid #2a2a3a;border-radius:8px;padding:10px 12px;color:#fff;font-size:14px;outline:0;margin-bottom:10px;-webkit-appearance:none}
 .ba{width:100%;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.2);border-radius:8px;padding:12px;color:#0e6;font-size:14px;font-weight:600;cursor:pointer}
 .ba:active{background:rgba(0,230,118,.2)}
+.hs{font-size:11px;color:#555;margin-top:2px}.hs.bd{color:#0e6}
 .to{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e1e2e;border:1px solid #2a2a3a;border-radius:10px;padding:10px 20px;font-size:14px;color:#0e6;opacity:0;transition:all .3s;z-index:100;pointer-events:none}
 .to.s{opacity:1;transform:translateX(-50%) translateY(0)}
 .sp{height:12px}
@@ -211,6 +221,7 @@ Combos: <code>[WIN+R]</code> <code>[CTRL+C]</code> <code>[ALT+F4]</code> <code>[
 <div class="tab a" data-t="c">Controles</div>
 <div class="tab" data-t="s">Scripts</div>
 <div class="tab" data-t="a">Automation</div>
+<div class="tab" data-t="h">Hotkey</div>
 <div class="tab" data-t="d">Danger</div></div>
 <div class="pn a" id="tc">
 <div class="g t">
@@ -265,6 +276,42 @@ Combos: <code>[WIN+R]</code> <code>[CTRL+C]</code> <code>[ALT+F4]</code> <code>[
 <a class="b d" href="/shortcut?action=admin"><span class="i">&#9876;</span><span class="l">Admin CMD</span></a>
 <a class="b d" href="/shortcut?action=wifi"><span class="i">&#128272;</span><span class="l">WiFi Passwords</span></a>
 </div></div>
+<div class="pn" id="th">
+<div class="g t">
+<a class="b" href="/shortcut?action=newdesktop"><span class="i">&#10010;</span><span class="l">New Desktop</span></a>
+<a class="b" href="/shortcut?action=desk1"><span class="i">&#9664;</span><span class="l">Bureau 1</span></a>
+<a class="b" href="/shortcut?action=desk2"><span class="i">&#9654;</span><span class="l">Bureau 2</span></a>
+</div><div class="sp"></div>
+<div class="cd"><div class="ct">1ere Hotkey (Ctrl+Alt+H)</div>
+<select id="hs1"><option value="">-- Script --</option>
+<option value="hidecursor">Hide Cursor</option><option value="showcursor">Show Cursor</option>
+<option value="swapclick">Swap Click</option><option value="unswapclick">Unswap Click</option>
+<option value="screen180">Rotate 180</option><option value="screen360">Unrotate</option>
+<option value="fakedesktop">Fake Desktop</option><option value="bsod">Blue Screen</option></select>
+<button class="ba" onclick="sHK(1)">Setup</button></div>
+<div class="sp"></div>
+<div class="cd"><div class="ct">Autre Hotkey</div>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<select id="hk" style="width:40%">
+<option value="0x4A">Ctrl+Alt+J</option><option value="0x4B">Ctrl+Alt+K</option>
+<option value="0x4C">Ctrl+Alt+L</option><option value="0x4D">Ctrl+Alt+M</option>
+<option value="0x4E">Ctrl+Alt+N</option></select>
+<select id="hs2" style="width:60%"><option value="">-- Script --</option>
+<option value="hidecursor">Hide Cursor</option><option value="showcursor">Show Cursor</option>
+<option value="swapclick">Swap Click</option><option value="unswapclick">Unswap Click</option>
+<option value="screen180">Rotate 180</option><option value="screen360">Unrotate</option>
+<option value="fakedesktop">Fake Desktop</option><option value="bsod">Blue Screen</option></select></div>
+<button class="ba" onclick="sHK(0)">Setup</button></div>
+<div class="sp"></div>
+<div class="cd"><div class="ct">Hotkeys actives</div>
+<div class="g t">
+<a class="b" href="/shortcut?action=ctrlalth"><span class="l">Ctrl+Alt+H</span><span class="hs" id="sh">Not bound</span></a>
+<a class="b" href="/shortcut?action=ctrlaltj"><span class="l">Ctrl+Alt+J</span><span class="hs" id="sj">Not bound</span></a>
+<a class="b" href="/shortcut?action=ctrlaltk"><span class="l">Ctrl+Alt+K</span><span class="hs" id="sk">Not bound</span></a>
+<a class="b" href="/shortcut?action=ctrlaltl"><span class="l">Ctrl+Alt+L</span><span class="hs" id="sl">Not bound</span></a>
+<a class="b" href="/shortcut?action=ctrlaltm"><span class="l">Ctrl+Alt+M</span><span class="hs" id="sm">Not bound</span></a>
+<a class="b" href="/shortcut?action=ctrlaltn"><span class="l">Ctrl+Alt+N</span><span class="hs" id="sn">Not bound</span></a>
+</div></div></div>
 <div class="to" id="to"></div>
 <script>
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
@@ -276,6 +323,8 @@ document.querySelectorAll('a.b[href^="/shortcut"]').forEach(function(a){a.addEve
 function sT(e){e.preventDefault();var m=document.getElementById('mi').value;if(!m)return false;var en=document.getElementById('ec').checked?'1':'0';fetch('/type?message='+encodeURIComponent(m)+'&enter='+en).then(function(){sO('Envoye');document.getElementById('mi').value=''});return false}
 function sW(){var i=document.getElementById('ws').value;if(!i){sO('Choisis une image');return}fetch('/shortcut?action=wallpaper&file='+i).then(function(){sO('OK')})}
 function sJ(){var d=document.getElementById('js').value;fetch('/jiggle?duration='+d).then(function(){sO(d=='0'?'Jiggle OFF':'Jiggle ON')})}
+var vk2k={'0x48':'h','0x4A':'j','0x4B':'k','0x4C':'l','0x4D':'m','0x4E':'n'};
+function sHK(f){var s,v;if(f){s=document.getElementById('hs1').value;v='0x48'}else{s=document.getElementById('hs2').value;v=document.getElementById('hk').value}if(!s){sO('Choisis un script');return}fetch('/hotkey?script='+s+'&vk='+v+'&first='+f).then(function(){sO('Hotkey active!');var e=document.getElementById('s'+vk2k[v]);if(e){e.textContent=s;e.classList.add('bd')}})}
 setInterval(function(){fetch('/clients').then(function(r){return r.text()}).then(function(n){document.getElementById('cl').innerText=n}).catch(function(){})},3000);
 </script></body></html>"""
 
@@ -381,6 +430,33 @@ def shortcut(request: Request):
         file = request.query_params.get("file", "")
         if file:
             run_github("wallpaper-" + file)
+
+    return Response(request, "OK", content_type="text/plain")
+
+
+@server.route("/hotkey")
+def hotkey(request: Request):
+    script = request.query_params.get("script", "")
+    vk = request.query_params.get("vk", "0x48")
+    first = request.query_params.get("first", "0")
+
+    if not script:
+        return Response(request, "ERREUR", content_type="text/plain")
+
+    if first == "1":
+        press(Keycode.CONTROL, Keycode.WINDOWS, Keycode.D)
+    else:
+        press(Keycode.CONTROL, Keycode.WINDOWS, Keycode.RIGHT_ARROW)
+    time.sleep(0.5)
+
+    press(Keycode.WINDOWS, Keycode.R)
+    time.sleep(0.6)
+    cmd = 'powershell -w 1 -c "$vk=' + vk + ";$url='" + GITHUB + script + ".ps1';iex(irm " + GITHUB + 'hotkey.ps1)"'
+    layout.write(cmd)
+    press(Keycode.ENTER)
+    time.sleep(1)
+
+    press(Keycode.CONTROL, Keycode.WINDOWS, Keycode.LEFT_ARROW)
 
     return Response(request, "OK", content_type="text/plain")
 

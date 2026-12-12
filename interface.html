@@ -190,6 +190,8 @@
         .btn.accent:active { border-color: #7c4dff; }
         .btn.accent .label { color: #b388ff; }
         .btn.full { grid-column: 1 / -1; }
+        .hk-status { font-size: 11px; color: #555; margin-top: 2px; }
+        .hk-status.bound { color: #0e6; }
 
         /* Wallpaper / Jiggle special sections */
         .card {
@@ -290,6 +292,7 @@
         <div class="tab active" data-tab="controls">Controles</div>
         <div class="tab" data-tab="scripts">Scripts</div>
         <div class="tab" data-tab="stealth">Automation</div>
+        <div class="tab" data-tab="hotkey">Hotkey</div>
         <div class="tab" data-tab="danger">Danger</div>
     </div>
 
@@ -457,6 +460,101 @@
         </div>
     </div>
 
+    <!-- Panel: Hotkey -->
+    <div class="panel" id="tab-hotkey">
+        <div class="grid three">
+            <a class="btn" href="/shortcut?action=newdesktop">
+                <span class="icon">&#10010;</span>
+                <span class="label">New Desktop</span>
+            </a>
+            <a class="btn" href="/shortcut?action=desk1">
+                <span class="icon">&#9664;</span>
+                <span class="label">Bureau 1</span>
+            </a>
+            <a class="btn" href="/shortcut?action=desk2">
+                <span class="icon">&#9654;</span>
+                <span class="label">Bureau 2</span>
+            </a>
+        </div>
+
+        <div style="height: 12px;"></div>
+
+        <div class="card">
+            <div class="card-title">1ere Hotkey (Ctrl+Alt+H)</div>
+            <select id="hkScript1">
+                <option value="">-- Script --</option>
+                <option value="hidecursor">Hide Cursor</option>
+                <option value="showcursor">Show Cursor</option>
+                <option value="swapclick">Swap Click</option>
+                <option value="unswapclick">Unswap Click</option>
+                <option value="screen180">Rotate 180</option>
+                <option value="screen360">Unrotate</option>
+                <option value="fakedesktop">Fake Desktop</option>
+                <option value="bsod">Blue Screen</option>
+            </select>
+            <button class="btn-action" onclick="setupHotkey(1)">Setup</button>
+        </div>
+
+        <div style="height: 12px;"></div>
+
+        <div class="card">
+            <div class="card-title">Autre Hotkey</div>
+            <div style="display:flex;gap:8px;margin-bottom:10px">
+                <select id="hkKey" style="width:40%">
+                    <option value="0x4A">Ctrl+Alt+J</option>
+                    <option value="0x4B">Ctrl+Alt+K</option>
+                    <option value="0x4C">Ctrl+Alt+L</option>
+                    <option value="0x4D">Ctrl+Alt+M</option>
+                    <option value="0x4E">Ctrl+Alt+N</option>
+                </select>
+                <select id="hkScript2" style="width:60%">
+                    <option value="">-- Script --</option>
+                    <option value="hidecursor">Hide Cursor</option>
+                    <option value="showcursor">Show Cursor</option>
+                    <option value="swapclick">Swap Click</option>
+                    <option value="unswapclick">Unswap Click</option>
+                    <option value="screen180">Rotate 180</option>
+                    <option value="screen360">Unrotate</option>
+                    <option value="fakedesktop">Fake Desktop</option>
+                    <option value="bsod">Blue Screen</option>
+                </select>
+            </div>
+            <button class="btn-action" onclick="setupHotkey(0)">Setup</button>
+        </div>
+
+        <div style="height: 12px;"></div>
+
+        <div class="card">
+            <div class="card-title">Hotkeys actives</div>
+            <div class="grid three">
+                <a class="btn" href="/shortcut?action=ctrlalth">
+                    <span class="label">Ctrl+Alt+H</span>
+                    <span class="hk-status" id="st-h">Not bound</span>
+                </a>
+                <a class="btn" href="/shortcut?action=ctrlaltj">
+                    <span class="label">Ctrl+Alt+J</span>
+                    <span class="hk-status" id="st-j">Not bound</span>
+                </a>
+                <a class="btn" href="/shortcut?action=ctrlaltk">
+                    <span class="label">Ctrl+Alt+K</span>
+                    <span class="hk-status" id="st-k">Not bound</span>
+                </a>
+                <a class="btn" href="/shortcut?action=ctrlaltl">
+                    <span class="label">Ctrl+Alt+L</span>
+                    <span class="hk-status" id="st-l">Not bound</span>
+                </a>
+                <a class="btn" href="/shortcut?action=ctrlaltm">
+                    <span class="label">Ctrl+Alt+M</span>
+                    <span class="hk-status" id="st-m">Not bound</span>
+                </a>
+                <a class="btn" href="/shortcut?action=ctrlaltn">
+                    <span class="label">Ctrl+Alt+N</span>
+                    <span class="hk-status" id="st-n">Not bound</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <div class="toast" id="toast"></div>
 
     <script>
@@ -511,6 +609,30 @@
     function setJiggle() {
         var d = document.getElementById('jiggleSelect').value;
         fetch('/jiggle?duration=' + d).then(() => showToast(d == '0' ? 'Jiggle OFF' : 'Jiggle ON'));
+    }
+
+    // Hotkey setup
+    var vkToKey = {'0x48':'h','0x4A':'j','0x4B':'k','0x4C':'l','0x4D':'m','0x4E':'n'};
+    function setupHotkey(first) {
+        var script, vk;
+        if (first) {
+            script = document.getElementById('hkScript1').value;
+            vk = '0x48';
+        } else {
+            script = document.getElementById('hkScript2').value;
+            vk = document.getElementById('hkKey').value;
+        }
+        if (!script) { showToast('Choisis un script'); return; }
+        fetch('/hotkey?script=' + script + '&vk=' + vk + '&first=' + first)
+            .then(() => {
+                showToast('Hotkey active!');
+                var key = vkToKey[vk];
+                var el = document.getElementById('st-' + key);
+                if (el) {
+                    el.textContent = script;
+                    el.classList.add('bound');
+                }
+            });
     }
 
     // Clients poll
