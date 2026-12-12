@@ -23,9 +23,8 @@ interface.html - Interface web (version lisible)
 
 - **Controles** : raccourcis clavier (Win+R, Task Manager, Lock, etc.), souris, volume
 - **Scripts** : pranks PowerShell (Blue Screen, Fake Desktop, Rotate, Swap Click, Hide Cursor)
-- **Screenshot** : capture d'ecran envoyee sur Discord via Cloudflare Worker
 - **Hotkeys** : raccourcis clavier globaux persistants (Ctrl+Alt+H/J/K/L/P/N)
-- **Automation** : Mouse Jiggle, bureaux virtuels
+- **Automation** : Mouse Jiggle
 
 ## Scripts
 
