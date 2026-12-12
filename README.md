@@ -19,6 +19,14 @@ interface.html - Interface web (version lisible)
 2. **Copier les fichiers** : copier tout le contenu de `pico/` sur le lecteur `CIRCUITPY`
 3. **Se connecter** : rejoindre le WiFi `Sender` puis ouvrir `http://192.168.4.1:5000`
 
+## Fonctionnalites
+
+- **Controles** : raccourcis clavier (Win+R, Task Manager, Lock, etc.), souris, volume
+- **Scripts** : pranks PowerShell (Blue Screen, Fake Desktop, Rotate, Swap Click, Hide Cursor)
+- **Screenshot** : capture d'ecran envoyee sur Discord via Cloudflare Worker
+- **Hotkeys** : raccourcis clavier globaux persistants (Ctrl+Alt+H/J/K/L/P/N)
+- **Automation** : Mouse Jiggle, bureaux virtuels
+
 ## Scripts
 
 Les scripts PowerShell executes par le Pico sont dans un repo separe :
