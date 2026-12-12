@@ -460,7 +460,9 @@ def hotkey(request: Request):
     press(Keycode.ENTER)
     time.sleep(1.5)
 
-    press(Keycode.CONTROL, Keycode.WINDOWS, Keycode.LEFT_ARROW)
+    for _ in range(3):
+        press(Keycode.CONTROL, Keycode.WINDOWS, Keycode.LEFT_ARROW)
+        time.sleep(0.2)
 
     return Response(request, "OK", content_type="text/plain")
 
