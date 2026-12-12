@@ -118,7 +118,7 @@ KEY_SHORTCUTS = {
     "ctrlaltj":    (Keycode.CONTROL, Keycode.ALT, Keycode.J),
     "ctrlaltk":    (Keycode.CONTROL, Keycode.ALT, Keycode.K),
     "ctrlaltl":    (Keycode.CONTROL, Keycode.ALT, Keycode.L),
-    "ctrlaltm":    (Keycode.CONTROL, Keycode.ALT, Keycode.M),
+    "ctrlaltp":    (Keycode.CONTROL, Keycode.ALT, Keycode.P),
     "ctrlaltn":    (Keycode.CONTROL, Keycode.ALT, Keycode.N),
 }
 
@@ -294,7 +294,7 @@ Combos: <code>[WIN+R]</code> <code>[CTRL+C]</code> <code>[ALT+F4]</code> <code>[
 <div style="display:flex;gap:8px;margin-bottom:10px">
 <select id="hk" style="width:40%">
 <option value="0x4A">Ctrl+Alt+J</option><option value="0x4B">Ctrl+Alt+K</option>
-<option value="0x4C">Ctrl+Alt+L</option><option value="0x4D">Ctrl+Alt+M</option>
+<option value="0x4C">Ctrl+Alt+L</option><option value="0x50">Ctrl+Alt+P</option>
 <option value="0x4E">Ctrl+Alt+N</option></select>
 <select id="hs2" style="width:60%"><option value="">-- Script --</option>
 <option value="hidecursor">Hide Cursor</option><option value="showcursor">Show Cursor</option>
@@ -309,7 +309,7 @@ Combos: <code>[WIN+R]</code> <code>[CTRL+C]</code> <code>[ALT+F4]</code> <code>[
 <a class="b" href="/shortcut?action=ctrlaltj"><span class="l">Ctrl+Alt+J</span><span class="hs" id="sj">Not bound</span></a>
 <a class="b" href="/shortcut?action=ctrlaltk"><span class="l">Ctrl+Alt+K</span><span class="hs" id="sk">Not bound</span></a>
 <a class="b" href="/shortcut?action=ctrlaltl"><span class="l">Ctrl+Alt+L</span><span class="hs" id="sl">Not bound</span></a>
-<a class="b" href="/shortcut?action=ctrlaltm"><span class="l">Ctrl+Alt+M</span><span class="hs" id="sm">Not bound</span></a>
+<a class="b" href="/shortcut?action=ctrlaltp"><span class="l">Ctrl+Alt+P</span><span class="hs" id="sp">Not bound</span></a>
 <a class="b" href="/shortcut?action=ctrlaltn"><span class="l">Ctrl+Alt+N</span><span class="hs" id="sn">Not bound</span></a>
 </div></div></div>
 <div class="to" id="to"></div>
@@ -323,7 +323,7 @@ document.querySelectorAll('a.b[href^="/shortcut"]').forEach(function(a){a.addEve
 function sT(e){e.preventDefault();var m=document.getElementById('mi').value;if(!m)return false;var en=document.getElementById('ec').checked?'1':'0';fetch('/type?message='+encodeURIComponent(m)+'&enter='+en).then(function(){sO('Envoye');document.getElementById('mi').value=''});return false}
 function sW(){var i=document.getElementById('ws').value;if(!i){sO('Choisis une image');return}fetch('/shortcut?action=wallpaper&file='+i).then(function(){sO('OK')})}
 function sJ(){var d=document.getElementById('js').value;fetch('/jiggle?duration='+d).then(function(){sO(d=='0'?'Jiggle OFF':'Jiggle ON')})}
-var vk2k={'0x48':'h','0x4A':'j','0x4B':'k','0x4C':'l','0x4D':'m','0x4E':'n'};
+var vk2k={'0x48':'h','0x4A':'j','0x4B':'k','0x4C':'l','0x50':'p','0x4E':'n'};
 function sHK(f){var s,v;if(f){s=document.getElementById('hs1').value;v='0x48'}else{s=document.getElementById('hs2').value;v=document.getElementById('hk').value}if(!s){sO('Choisis un script');return}fetch('/hotkey?script='+s+'&vk='+v+'&first='+f).then(function(){sO('Hotkey active!');var e=document.getElementById('s'+vk2k[v]);if(e){e.textContent=s;e.classList.add('bd')}})}
 setInterval(function(){fetch('/clients').then(function(r){return r.text()}).then(function(n){document.getElementById('cl').innerText=n}).catch(function(){})},3000);
 </script></body></html>"""
@@ -447,14 +447,15 @@ def hotkey(request: Request):
         press(Keycode.CONTROL, Keycode.WINDOWS, Keycode.D)
     else:
         press(Keycode.CONTROL, Keycode.WINDOWS, Keycode.RIGHT_ARROW)
-    time.sleep(0.5)
+    time.sleep(1)
 
     press(Keycode.WINDOWS, Keycode.R)
-    time.sleep(0.6)
+    time.sleep(1)
     cmd = 'powershell -w 1 -c "$vk=' + vk + ";$url='" + GITHUB + script + ".ps1';iex(irm " + GITHUB + 'hotkey.ps1)"'
     layout.write(cmd)
+    time.sleep(0.3)
     press(Keycode.ENTER)
-    time.sleep(1)
+    time.sleep(1.5)
 
     press(Keycode.CONTROL, Keycode.WINDOWS, Keycode.LEFT_ARROW)
 

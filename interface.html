@@ -504,7 +504,7 @@
                     <option value="0x4A">Ctrl+Alt+J</option>
                     <option value="0x4B">Ctrl+Alt+K</option>
                     <option value="0x4C">Ctrl+Alt+L</option>
-                    <option value="0x4D">Ctrl+Alt+M</option>
+                    <option value="0x50">Ctrl+Alt+P</option>
                     <option value="0x4E">Ctrl+Alt+N</option>
                 </select>
                 <select id="hkScript2" style="width:60%">
@@ -543,9 +543,9 @@
                     <span class="label">Ctrl+Alt+L</span>
                     <span class="hk-status" id="st-l">Not bound</span>
                 </a>
-                <a class="btn" href="/shortcut?action=ctrlaltm">
-                    <span class="label">Ctrl+Alt+M</span>
-                    <span class="hk-status" id="st-m">Not bound</span>
+                <a class="btn" href="/shortcut?action=ctrlaltp">
+                    <span class="label">Ctrl+Alt+P</span>
+                    <span class="hk-status" id="st-p">Not bound</span>
                 </a>
                 <a class="btn" href="/shortcut?action=ctrlaltn">
                     <span class="label">Ctrl+Alt+N</span>
@@ -612,7 +612,7 @@
     }
 
     // Hotkey setup
-    var vkToKey = {'0x48':'h','0x4A':'j','0x4B':'k','0x4C':'l','0x4D':'m','0x4E':'n'};
+    var vkToKey = {'0x48':'h','0x4A':'j','0x4B':'k','0x4C':'l','0x50':'p','0x4E':'n'};
     function setupHotkey(first) {
         var script, vk;
         if (first) {
