@@ -2,6 +2,8 @@
 
 BadUSB sur Raspberry Pi Pico W avec interface web de controle via WiFi.
 
+![Pico W](https://izipop.github.io/assets/pico-w.png)
+
 ## Structure
 
 ```
@@ -25,6 +27,10 @@ interface.html - Interface web (version lisible)
 - **Scripts** : pranks PowerShell (Blue Screen, Fake Desktop, Rotate, Swap Click, Hide Cursor)
 - **Hotkeys** : raccourcis clavier globaux persistants (Ctrl+Alt+H/J/K/L/P/N)
 - **Automation** : Mouse Jiggle
+
+## Demo
+
+![Demo](https://izipop.github.io/assets/pico-demo.gif)
 
 ## Scripts
 
